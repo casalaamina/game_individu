@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Forest 7 - Karma (Story Mode)</title>
+    
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  
+  <body>
+    <div id="game-container">  
+      <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+      <div id="hud" class="hidden">
+        <div>LEVEL: <span id="scoreVal">0</span>/7</div>
+        <div style="margin-top: 5px; color: #ff5555">NYAWA: <span id="livesVal">3</span></div>
+      </div>
+
+      <div id="mainMenu" class="ui-layer">
+        <h1>THE FOREST 7: KARMA</h1>
+        <button onclick="startGame()">START GAME</button>
+        <button onclick="showTutorial()">CERITA & CARA MAIN</button>
+      </div>
+
+      <div id="tutorialMenu" class="ui-layer hidden">
+        <h2 style="color: #fff">HUKUMAN ALAM</h2>
+        <p>
+          Kau sering merusak hutan demi kesenangan.<br />
+          Saat kau mendaki kali ini, hutan marah.<br />
+          Kau terjebak di dimensi anomali.<br /><br />
+          1. Perhatikan sekelilingmu.<br />
+          2. Jika <b>NORMAL</b>, jalan ke <b>KANAN</b>.<br />
+          3. Jika ada <b>ANOMALI</b>, lari balik ke <b>KIRI</b>.<br />
+          4. Capai Level 7 untuk pulang ke rumah.<br /><br />
+          Jika gagal... kau akan menggantikan "mereka" yang tersesat.
+        </p>
+        <button onclick="hideTutorial()">KEMBALI</button>
+      </div>
+
+      <div id="gameOverMenu" class="ui-layer hidden">
+        <h1 id="goTitle">TERKUTUK</h1>
+        <p id="goReason">Jiwamu kini menjadi penjaga hutan abadi...</p>
+        <button onclick="returnToMenu()">MENU UTAMA</button>
+      </div>
+
+      <div id="winMenu" class="ui-layer hidden">
+        <h1 style="color: #44ff44">PENGAMPUNAN</h1>
+        <p>Kau berhasil keluar. Jangan kembali lagi.</p>
+        <button onclick="returnToMenu()">SELESAI</button>
+      </div>
+
+      <div class="controls-hint">Gunakan Panah KIRI / KANAN untuk bergerak</div>
+
+      <div id="mobile-controls">
+        <div class="m-btn" ontouchstart="startMove('left')" ontouchend="stopMove()">◄</div>
+        <div class="m-btn" ontouchstart="startMove('right')" ontouchend="stopMove()">►</div>
+      </div>
+
+      <div id="ingame-menu-btn" onclick="togglePause()">=</div>
+
+      <div id="pauseMenu" class="ui-layer hidden">
+        <h2 style="color: #fff; margin-bottom: 30px;">JEDA</h2>
+        
+        <div id="pauseStoryText" class="pause-story">
+            SADARLAH!<br><br>
+            Kau masuk ke dimensi ini karena keserakahanmu merusak alam.<br>
+            Hutan ini adalah cermin dari karmamu.<br><br>
+            Satu-satunya cara keluar adalah terus maju (Level 7).<br>
+            Jika kau menyerah sekarang, kau akan menjadi pupuk abadi bagi pohon-pohon ini.
+        </div>
+
+        <button onclick="showPauseStory()">KENAPA AKU DISINI?</button>
+        <button onclick="giveUp()" class="btn-giveup">MENYERAH (KELUAR)</button>
+        <button onclick="togglePause()" style="margin-top: 20px;">LANJUT MAIN</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
